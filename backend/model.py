@@ -2,6 +2,9 @@ from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.naive_bayes import MultinomialNB
 import pickle
 
+from xTrain import x_train
+from ytrain import y_train
+
 
 
 # def predict_priority(text : str) -> str:
@@ -24,21 +27,7 @@ import pickle
 #     return "low"
 
 
-x_train = [
-    "Finish report today",
-    "Email John soon",
-    "Buy groceries",
-    "Call mom immediately",
-    "Organize desk tomorrow"
-    ]
 
-y_train = [
-    "high",
-    "medium",
-    "low",
-    "high",
-    "medium"
-]
 
 vectorizer = CountVectorizer()
 xv = vectorizer.fit_transform( x_train )

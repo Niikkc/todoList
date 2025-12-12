@@ -1,12 +1,16 @@
 import { useState, useEffect } from 'react';
 import "./App.css"
 
+import Navbar from "./navbar";
+import Calendar from './calendar';
+
 function App() {
   const [tasks, setTasks] = useState([]);
   const [text, setText] = useState('');
   const [description, setDescription] = useState('');
   const [expandedIndex, setExpandedIndex] = useState(null);
   const [dueDate, setDueDate] = useState('');
+  const [currentTab, setCurrentTab] = useState("todo");
 
   useEffect(() => {
     fetch('http://127.0.0.1:8000/tasks')
@@ -61,91 +65,107 @@ function App() {
 
 
   return (
-    <div className='outerContainer'>
-      <div className="container">
-        <h1>To-Do Test</h1>
+    <>
+    <Navbar currentTab={currentTab} setCurrentTab={setCurrentTab} />
+
+    {currentTab === "todo" && (
+      <div>
+        {
+          <div className='outerContainer'>
+            <div className="container">
+              <h1>To-Do Test</h1>
 
 
-        <div className="input-group">
-          <input
-            type="text"
-            placeholder="Enter a new task..."
-            value={text}
-            onChange={(e) => setText(e.target.value)}
+              <div className="input-group">
+                <input
+                  type="text"
+                  placeholder="Enter a new task..."
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
 
-            onKeyDown={(e) =>{
-              if (e.key === "Enter"){
-                addTask()
-              }
-            }}
-          />
+                  onKeyDown={(e) =>{
+                    if (e.key === "Enter"){
+                      addTask()
+                    }
+                  }}
+                />
 
-          <textarea
-            placeholder="Description (optional)"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-          />
+                <textarea
+                  placeholder="Description (optional)"
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                />
 
-          <input
-            type="date"
-            value={dueDate}
-            onChange={(e) => setDueDate(e.target.value)}
-          />
-          
-        </div>
-
-
-        <div>
-          <button onClick={addTask} className = "addButton">Add Task</button>
-        </div>
-        <div>
-          <button onClick = {clearTasks} className = "clearButton" >Clear Tasks</button>
-        </div>
-
-
-
-        
-        
-      </div>
-
-      <div className='container'>
-        <h1>To-Do Test</h1>
-        <ul className="task-list">
-          {tasks.map((task, index) => (
-            <li
-              key={index}
-              style={{ borderLeft: `20px solid ${priorityColor(task.priority)}` }}
-              onClick = {() => toggleExpand(index)}
-              className = "task-item"
-
-            >
-
-              <div className="task-header">
-
-                {task.text}
+                <input
+                  type="date"
+                  value={dueDate}
+                  onChange={(e) => setDueDate(e.target.value)}
+                />
                 
-                
-                <span className="priority">{task.priority} priority</span>
               </div>
 
-              {expandedIndex === index && (
-                <div className="task-details">
-                  {task.description && (
-                    <p><strong>Description:</strong> {task.description}</p>
-                  )}
-                  {task.due_date && (
-                    <p><strong>Due:</strong> {task.due_date}</p>
-                  )}
-                </div>
-              )}
-              
-            </li>
-          ))}
-        </ul>
-      </div>
 
-    </div>
+              <div>
+                <button onClick={addTask} className = "addButton">Add Task</button>
+              </div>
+              <div>
+                <button onClick = {clearTasks} className = "clearButton" >Clear Tasks</button>
+              </div>
+
+              
+            </div>
+
+          <div className='container'>
+            <h1>To-Do Test</h1>
+            <ul className="task-list">
+              {tasks.map((task, index) => (
+                <li
+                  key={index}
+                  style={{ borderLeft: `20px solid ${priorityColor(task.priority)}` }}
+                  onClick = {() => toggleExpand(index)}
+                  className = "task-item"
+
+                >
+
+                  <div className="task-header">
+
+                    {task.text}
+                    
+                    
+                    <span className="priority">{task.priority} priority</span>
+                  </div>
+
+                  {expandedIndex === index && (
+                    <div className="task-details">
+                      {task.description && (
+                        <p><strong>Description:</strong> {task.description}</p>
+                      )}
+                      {task.due_date && (
+                        <p><strong>Due:</strong> {task.due_date}</p>
+                      )}
+                    </div>
+                  )}
+                  
+                </li>
+              ))}
+            </ul>
+          </div>
+
+        </div>
+        }
+      </div>
+    )}
+
+    {currentTab === "calendar" && (
+      <div className="container">
+        {currentTab === "calendar" && (
+          <Calendar />
+        )}
+
+      </div>
+    )}
     
+    </>
   );
 }
 

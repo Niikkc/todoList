@@ -24,8 +24,8 @@ def add_task(task: Task):
     
     full_task = TaskOut(
         text = task.text,
-        due_date = task.due_date,
         priority = priority,
+        due_date = task.due_date,
         description = task.description,
     )
     

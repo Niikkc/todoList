@@ -1,0 +1,17 @@
+
+
+Fix the UI (Test a pop up for entering a task maybe)
+
+
+Fix model.py to determine priority based on the current date if a date is provided
+
+Add a complete a task option
+
+Add more data to xtrain and ytrain
+
+
+Future features
+
+- Priority escalation based on the current date (Only for tasks that have a due date)
+
+- Maybe a task history page
